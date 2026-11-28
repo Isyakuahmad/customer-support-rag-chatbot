@@ -12,7 +12,9 @@ in the knowledge base (to avoid hallucinations).
 > the models originally planned for this project — were both retired by
 > Google during 2026. This build uses their current replacements instead:
 > **Gemini 3.8 Flash** for chat, and **Gemini Embedding 2** (truncated to
-> 768 dimensions) for embeddings. Both are defined as single constants near
+> 768 dimensions) for embeddings. The Embedding 2 integration uses Google's documented
+> asymmetric RAG text prefixes rather than the legacy `task_type` parameter.
+> Both models are defined as single constants near
 > the top of `app.py` and `ingest.py`, so swapping in whatever Google ships
 > next is a one-line change in each file. All the package versions below
 > were installed and tested together — see the comments in
