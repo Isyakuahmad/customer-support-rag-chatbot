@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile check
+        run: python -m py_compile app.py ingest.py
+
+      - name: Import smoke test
+        run: >
+          python -c "import streamlit, pinecone, langchain_core,
+          langchain_community, langchain_text_splitters,
+          langchain_google_genai, langchain_pinecone"
