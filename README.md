@@ -56,8 +56,8 @@ only useful if you want to double-check the config first:
 
 ```bash
 # 1. Clone your repository
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Isyakuahmad/customer-support-rag-chatbot.git
+cd customer-support-rag-chatbot
 
 # 2. Create and activate a virtual environment
 python -m venv venv
