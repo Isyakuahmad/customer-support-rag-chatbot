@@ -1,6 +1,6 @@
 # 💬 Customer Support RAG Chatbot
 
-A free-tier, production-ready Retrieval-Augmented Generation (RAG) chatbot
+A free-tier Retrieval-Augmented Generation (RAG) chatbot
 built with **LangChain**, **Google Gemini**, and a **Pinecone Serverless**
 vector index — deployed on **Streamlit Community Cloud**.
 
@@ -8,10 +8,10 @@ The bot answers customer questions strictly from your own PDF
 documentation, and politely declines to answer when the information isn't
 in the knowledge base (to avoid hallucinations).
 
-> **A note on model choice:** Gemini 2.5 Flash and text-embedding-004 —
-> the models originally planned for this project — were both retired by
-> Google during 2026. This build uses their current replacements instead:
-> **Gemini 3.8 Flash** for chat, and **Gemini Embedding 2** (truncated to
+> **A note on model choice:** Gemini 2.5 Flash and text-embedding-004 were
+> the original model choices for this project. This build uses newer model
+> endpoints instead: **Gemini 3.8 Flash** for chat, and **Gemini Embedding 2**
+> (truncated to
 > 768 dimensions) for embeddings. The Embedding 2 integration uses Google's documented
 > asymmetric RAG text prefixes rather than the legacy `task_type` parameter.
 > Both models are defined as single constants near
