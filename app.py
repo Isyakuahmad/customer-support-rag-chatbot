@@ -59,6 +59,18 @@ Context:
 SYSTEM_PROMPT = SYSTEM_PROMPT_TEMPLATE.format(fallback=FALLBACK_ANSWER)
 
 
+class GeminiEmbedding2RAGEmbeddings(GoogleGenerativeAIEmbeddings):
+    """Apply Gemini Embedding 2's documented asymmetric RAG text prefixes."""
+
+    def embed_documents(self, texts: list[str], **kwargs) -> list[list[float]]:
+        prepared = [f"title: none | text: {text}" for text in texts]
+        return super().embed_documents(prepared, **kwargs)
+
+    def embed_query(self, text: str, **kwargs) -> list[float]:
+        prepared = f"task: question answering | query: {text}"
+        return super().embed_query(prepared, **kwargs)
+
+
 # --------------------------------------------------------------------------
 # Configuration helpers
 # --------------------------------------------------------------------------
@@ -97,11 +109,10 @@ def load_pipeline():
             + ". Set these in Streamlit Cloud's Secrets panel (or a local .env file)."
         )
 
-    embeddings = GoogleGenerativeAIEmbeddings(
+    embeddings = GeminiEmbedding2RAGEmbeddings(
         model=EMBEDDING_MODEL,
         google_api_key=google_api_key,
         output_dimensionality=EMBEDDING_DIMENSION,
-        task_type="retrieval_query",
     )
 
     pc = Pinecone(api_key=pinecone_api_key)
