@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------------------
+# Customer Support RAG Chatbot — pinned dependencies
+#
+# LangChain moved to a 1.0 release line in late 2025 and split most of its
+# functionality into small, focused packages, so the old kitchen-sink
+# `langchain` package isn't needed here — just langchain-core plus the three
+# integration packages this project actually uses.
+# ---------------------------------------------------------------------------
+
+# --- App framework ---
+streamlit==1.60.0
+
+# --- LangChain (core + the pieces this project uses) ---
+langchain-core==1.6.3
+langchain-text-splitters==1.1.2
+langchain-community==0.4.2
+
+# --- Google Gemini (chat model + embeddings) ---
+langchain-google-genai==4.3.1
+
+# --- Pinecone (vector store) ---
+langchain-pinecone==0.2.13
+# langchain-pinecone 0.2.13 pins pinecone>=6.0.0,<8.0.0 (verified via pip's
+# resolver) — it doesn't support the newer Pinecone SDK lines yet. Pinned
+# inside that range so index creation & upserts keep working with the
+# classic Pinecone / ServerlessSpec / Index() interface.
+pinecone==7.3.0
+
+# --- PDF parsing (used internally by langchain-community's PyPDFLoader) ---
+pypdf==6.10.2
+
+# --- Local secrets loading (.env) ---
+python-dotenv==1.2.2
